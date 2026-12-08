@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pemetaan 12 Titik Sensor IoT - Lahan Tomohon (Kelompok 10)</title>
+  <style>
+    :root {
+      --primary: #1b5e20;
+      --primary-light: #2e7d32;
+      --accent: #0277bd;
+      --bg: #f4f7f5;
+      --card: #ffffff;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    /* Navbar */
+    nav {
+      background-color: var(--primary);
+      color: white;
+      padding: 1rem 5%;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+    }
+
+    nav .brand {
+      font-weight: 700;
+      font-size: 1.05rem;
+      letter-spacing: 0.5px;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 1.2rem;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      font-size: 0.9rem;
+      opacity: 0.9;
+    }
+
+    nav a:hover {
+      opacity: 1;
+      text-decoration: underline;
+    }
+
+    /* Hero Section */
+    header {
+      background: linear-gradient(135deg, #1b5e20 0%, #0d3b1e 100%);
+      color: white;
+      padding: 3.5rem 5%;
+      text-align: center;
+    }
+
+    header .badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.15);
+      padding: 0.35rem 0.9rem;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      margin-bottom: 1rem;
+    }
+
+    header h1 {
+      font-size: 2rem;
+      margin-bottom: 0.6rem;
+    }
+
+    header p {
+      max-width: 720px;
+      margin: 0 auto 1.5rem;
+      color: #d1fae5;
+    }
+
+    .team-box {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 10px;
+      padding: 1.2rem 1.5rem;
+      max-width: 600px;
+      margin: 0 auto;
+      font-size: 0.92rem;
+      text-align: center;
+    }
+
+    .team-list {
+      display: inline-block;
+      text-align: left;
+      margin: 0.5rem auto 0.9rem;
+      padding-left: 1.4rem;
+    }
+
+    .team-list li {
+      margin-bottom: 0.25rem;
+    }
+
+    .lecturer-info {
+      border-top: 1px solid rgba(255, 255, 255, 0.2);
+      padding-top: 0.75rem;
+    }
+
+    /* Container */
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 2.5rem 5%;
+    }
+
+    section {
+      margin-bottom: 3rem;
+      scroll-margin-top: 85px; /* Memberi jarak aman di bawah navbar saat shortcut diklik */
+    }
+
+    h2.section-title {
+      font-size: 1.5rem;
+      color: var(--primary);
+      margin-bottom: 0.4rem;
+      border-left: 4px solid var(--primary);
+      padding-left: 0.75rem;
+    }
+
+    p.section-desc {
+      color: var(--muted);
+      margin-bottom: 1.5rem;
+      font-size: 0.95rem;
+    }
+
+    /* Grid Topografi */
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+    }
+
+    .stat-card {
+      background: var(--card);
+      padding: 1.25rem;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.04);
+    }
+
+    .stat-card h3 {
+      font-size: 0.95rem;
+      color: var(--muted);
+    }
+
+    .stat-card .value {
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin: 0.3rem 0;
+    }
+
+    .stat-card p {
+      font-size: 0.85rem;
+      color: var(--text);
+    }
+
+    /* Peta */
+    .map-card {
+      background: var(--card);
+      padding: 1.25rem;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      text-align: center;
+    }
+
+    .map-card img {
+      width: 100%;
+      max-height: 540px;
+      object-fit: contain;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #e5e7eb;
+    }
+
+    .map-legend {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 1.2rem;
+      margin-top: 1rem;
+      font-size: 0.88rem;
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    /* Filter Buttons */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .filter-btn {
+      padding: 0.45rem 0.9rem;
+      border: 1px solid var(--primary);
+      background: white;
+      color: var(--primary);
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 0.88rem;
+      font-weight: 600;
+      transition: all 0.2s;
+    }
+
+    .filter-btn.active,
+    .filter-btn:hover {
+      background: var(--primary);
+      color: white;
+    }
+
+    /* Sensor Cards */
+    .sensor-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1rem;
+    }
+
+    .sensor-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.1rem;
+      transition: transform 0.2s;
+    }
+
+    .sensor-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.06);
+    }
+
+    .sensor-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.5rem;
+    }
+
+    .sensor-code {
+      background: var(--primary);
+      color: white;
+      font-weight: 700;
+      padding: 0.2rem 0.6rem;
+      border-radius: 5px;
+      font-size: 0.85rem;
+    }
+
+    .sensor-code.aws {
+      background: var(--accent);
+    }
+
+    .sensor-elev {
+      font-size: 0.8rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .sensor-card h4 {
+      font-size: 1rem;
+      margin-bottom: 0.3rem;
+    }
+
+    .sensor-card p {
+      font-size: 0.88rem;
+      color: #4b5563;
+    }
+
+    /* Dua Kolom Parameter & Pola */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .info-panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.5rem;
+    }
+
+    .info-panel h3 {
+      color: var(--primary);
+      margin-bottom: 0.8rem;
+      font-size: 1.15rem;
+    }
+
+    .info-panel ul {
+      padding-left: 1.2rem;
+    }
+
+    .info-panel li {
+      margin-bottom: 0.65rem;
+      font-size: 0.92rem;
+    }
+
+    /* Footer */
+    footer {
+      background: #111827;
+      color: #d1d5db;
+      text-align: center;
+      padding: 1.8rem 5%;
+      font-size: 0.88rem;
+    }
+
+    @media (max-width: 640px) {
+      nav ul {
+        display: none;
+      }
+      header h1 {
+        font-size: 1.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigasi -->
+  <nav>
+    <div class="brand">IoT Agroteknologi • Kelompok 10</div>
+    <ul>
+      <li><a href="#topografi">Topografi</a></li>
+      <li><a href="#peta">Peta Sensor</a></li>
+      <li><a href="#titik-sensor">12 Titik Sensor</a></li>
+      <li><a href="#parameter">Parameter & Strategi</a></li>
+    </ul>
+  </nav>
+
+  <!-- Header -->
+  <header>
+    <div class="badge">Mata Kuliah Internet of Things • Program Studi Agroteknologi</div>
+    <h1>Pemetaan 12 Titik Sensor Lahan Pertanian Tomohon</h1>
+    <p>Rancangan jaringan sensor berbasis topografi untuk pemantauan presisi pada budidaya komoditas jagung seluas ±6 ha.</p>
+    <div class="team-box">
+      <div><strong>Anggota Kelompok 10:</strong></div>
+      <ol class="team-list">
+        <li>Fachreizy E.P. Batalipu (250311080033)</li>
+        <li>Salli M. Sihaloho (250311080021)</li>
+        <li>Lotta V. Br Tumanggor (250311080019)</li>
+      </ol>
+      <div class="lecturer-info">
+        <strong>Dosen Pengampu:</strong> Melisa Pascawati Todingan M.Sc.
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- Bagian 1: Topografi -->
+    <section id="topografi">
+      <h2 class="section-title">1. Kondisi Topografi Lahan (±6 ha)</h2>
+      <p class="section-desc">Elevasi lahan menurun dari arah barat ke timur (812 mdpl menuju 792 mdpl) dengan saluran drainase utama di sisi timur.</p>
+      <div class="grid-4">
+        <div class="stat-card">
+          <h3>Zona Barat (Hulu)</h3>
+          <div class="value">±812 mdpl</div>
+          <p>Area tertinggi dan relatif kering; rentan terhadap erosi permukaan atas.</p>
+        </div>
+        <div class="stat-card">
+          <h3>Zona Tengah</h3>
+          <div class="value">±805 mdpl</div>
+          <p>Zona transisi lereng yang mewakili kondisi rata-rata pertanaman jagung.</p>
+        </div>
+        <div class="stat-card">
+          <h3>Zona Timur</h3>
+          <div class="value">±795 mdpl</div>
+          <p>Area elevasi rendah yang berbatasan langsung dengan saluran drainase.</p>
+        </div>
+        <div class="stat-card">
+          <h3>Zona Tenggara</h3>
+          <div class="value">±792 mdpl</div>
+          <p>Titik cekungan terendah; berisiko mengalami akumulasi limpasan dan genangan.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bagian 2: Peta -->
+    <section id="peta">
+      <h2 class="section-title">2. Sketsa Pemetaan 12 Titik Sensor</h2>
+      <p class="section-desc">Sebaran titik sensor mengikuti garis kontur elevasi, area cekungan, dan saluran drainase pada lahan jagung Tomohon.</p>
+      <div class="map-card">
+        <img src="img/peta-sensor.jpg" alt="Peta Rencana Pemasangan 12 Sensor Komoditas Jagung Kelompok 10" />
+        <div class="map-legend">
+          <div class="legend-item"><span class="dot" style="background:#dc2626;"></span> <strong>A1–A11:</strong> Sensor Kelembapan & Suhu Tanah</div>
+          <div class="legend-item"><span class="dot" style="background:#f59e0b;"></span> <strong>A12 (AWS):</strong> Agroclimate Weather Station</div>
+          <div class="legend-item"><span class="dot" style="background:#1d4ed8;"></span> <strong>Garis Biru:</strong> Saluran Drainase Timur</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bagian 3: Detail 12 Titik Sensor -->
+    <section id="titik-sensor">
+      <h2 class="section-title">3. Rincian Fungsi 12 Titik Sensor (A1–A12)</h2>
+      <p class="section-desc">Klik tombol zona di bawah ini untuk memfilter titik sensor berdasarkan posisi topografinya.</p>
+
+      <div class="filter-bar">
+        <button class="filter-btn active" onclick="filterSensor('all', this)">Semua (12 Titik)</button>
+        <button class="filter-btn" onclick="filterSensor('barat', this)">Zona Barat / Hulu (A1–A3)</button>
+        <button class="filter-btn" onclick="filterSensor('tengah', this)">Zona Tengah (A4–A6)</button>
+        <button class="filter-btn" onclick="filterSensor('timur', this)">Timur & Cekungan (A7–A11)</button>
+        <button class="filter-btn" onclick="filterSensor('aws', this)">Stasiun Cuaca (A12)</button>
+      </div>
+
+      <div class="sensor-grid" id="sensorGrid">
+        <!-- Barat -->
+        <div class="sensor-card" data-zona="barat">
+          <div class="sensor-header"><span class="sensor-code">A1</span><span class="sensor-elev">±812 mdpl</span></div>
+          <h4>Barat-Utara</h4>
+          <p>Area tinggi dan kering; memantau kecukupan air di zona erosi atas.</p>
+        </div>
+        <div class="sensor-card" data-zona="barat">
+          <div class="sensor-header"><span class="sensor-code">A2</span><span class="sensor-elev">±812 mdpl</span></div>
+          <h4>Barat-Tengah</h4>
+          <p>Memantau kelembapan tanah pada zona pertumbuhan vegetasi awal.</p>
+        </div>
+        <div class="sensor-card" data-zona="barat">
+          <div class="sensor-header"><span class="sensor-code">A3</span><span class="sensor-elev">±812 mdpl</span></div>
+          <h4>Barat-Selatan</h4>
+          <p>Titik pembanding penyerapan air tanah pada zona hulu.</p>
+        </div>
+
+        <!-- Tengah -->
+        <div class="sensor-card" data-zona="tengah">
+          <div class="sensor-header"><span class="sensor-code">A4</span><span class="sensor-elev">±805 mdpl</span></div>
+          <h4>Tengah-Utara</h4>
+          <p>Zona transisi lereng atas; memantau aliran air limpasan (runoff).</p>
+        </div>
+        <div class="sensor-card" data-zona="tengah">
+          <div class="sensor-header"><span class="sensor-code">A5</span><span class="sensor-elev">±805 mdpl</span></div>
+          <h4>Tengah-Pusat</h4>
+          <p>Mewakili kondisi rata-rata pertumbuhan tanaman jagung di hamparan utama.</p>
+        </div>
+        <div class="sensor-card" data-zona="tengah">
+          <div class="sensor-header"><span class="sensor-code">A6</span><span class="sensor-elev">±805 mdpl</span></div>
+          <h4>Tengah-Selatan</h4>
+          <p>Memantau dinamika kelembapan tanah dan ketersediaan unsur hara.</p>
+        </div>
+
+        <!-- Timur & Cekungan -->
+        <div class="sensor-card" data-zona="timur">
+          <div class="sensor-header"><span class="sensor-code">A7</span><span class="sensor-elev">±795 mdpl</span></div>
+          <h4>Timur-Utara</h4>
+          <p>Dekat saluran drainase; mengecek risiko kelebihan air pada zona rendah.</p>
+        </div>
+        <div class="sensor-card" data-zona="timur">
+          <div class="sensor-header"><span class="sensor-code">A8</span><span class="sensor-elev">±795 mdpl</span></div>
+          <h4>Timur-Tengah</h4>
+          <p>Memantau akumulasi aliran air limpasan dari lereng barat dan tengah.</p>
+        </div>
+        <div class="sensor-card" data-zona="timur">
+          <div class="sensor-header"><span class="sensor-code">A9</span><span class="sensor-elev">Titik Terendah</span></div>
+          <h4>Tenggara-Cekungan</h4>
+          <p>Memantau potensi genangan dan kelembapan tinggi di dasar cekungan.</p>
+        </div>
+        <div class="sensor-card" data-zona="timur">
+          <div class="sensor-header"><span class="sensor-code">A10</span><span class="sensor-elev">Batas Cekungan</span></div>
+          <h4>Tenggara-Pinggir Cekungan</h4>
+          <p>Memantau tingkat kejenuhan air tanah di sekitar area cekungan.</p>
+        </div>
+        <div class="sensor-card" data-zona="timur">
+          <div class="sensor-header"><span class="sensor-code">A11</span><span class="sensor-elev">±792 mdpl</span></div>
+          <h4>Timur-Batas Drainase</h4>
+          <p>Memantau efektivitas pembuangan kelebihan air menuju saluran drainase.</p>
+        </div>
+
+        <!-- AWS -->
+        <div class="sensor-card" data-zona="aws">
+          <div class="sensor-header"><span class="sensor-code aws">A12 (AWS)</span><span class="sensor-elev">Pusat Lahan</span></div>
+          <h4>Agroclimate Weather Station</h4>
+          <p>Stasiun cuaca mikro di tengah tajuk jagung untuk memantau suhu udara, RH, radiasi PAR, dan curah hujan.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bagian 4: Parameter & Strategi -->
+    <section id="parameter">
+      <h2 class="section-title">4. Parameter Pengukuran & Pola Pemasangan</h2>
+      <p class="section-desc">Pendekatan gabungan antara efisiensi jumlah sensor dan akurasi pemantauan zona kritis tanaman jagung.</p>
+      <div class="grid-2">
+        <div class="info-panel">
+          <h3>Parameter yang Diukur</h3>
+          <ul>
+            <li><strong>Kelembapan & Suhu Tanah:</strong> Dipasang pada zona perakaran aktif untuk memantau penyerapan air dan nutrisi.</li>
+            <li><strong>Kelembapan Lapisan Bawah:</strong> Memantau cadangan air tanah dan proses perembesan (<em>percolation</em>).</li>
+            <li><strong>pH & EC Tanah:</strong> Memantau ketersediaan hara makro (N, P, K) serta salinitas di zona akar.</li>
+            <li><strong>Mikroklimat (A12 / AWS):</strong> Mengukur suhu udara, kelembapan relatif (RH), radiasi matahari (PAR), dan curah hujan di area tajuk tanaman.</li>
+          </ul>
+        </div>
+        <div class="info-panel">
+          <h3>Pola Pemasangan (Grid + Bertarget)</h3>
+          <ul>
+            <li><strong>01. Komponen Grid (A1–A8):</strong> Sebaran relatif merata dari barat ke timur untuk mengamati variasi kelembapan dan hara pada area lahan yang seragam.</li>
+            <li><strong>02. Komponen Bertarget (A9–A11):</strong> Difokuskan secara khusus pada area cekungan dan saluran drainase untuk mengantisipasi genangan serta stres kelebihan air pada jagung.</li>
+            <li><strong>Hasil yang Dituju:</strong> Efisiensi biaya pengadaan alat dengan maksimal 12 titik sensor namun menghasilkan pemantauan lahan yang akurat.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    &copy; 2026 Kelompok 10 – Program Studi Agroteknologi, Fakultas Pertanian | Tugas Mata Kuliah Internet of Things
+  </footer>
+
+  <script>
+    function filterSensor(zona, btn) {
+      // Ubah status aktif tombol
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+
+      // Tampilkan atau sembunyikan kartu sensor
+      const cards = document.querySelectorAll('.sensor-card');
+      cards.forEach(card => {
+        if (zona === 'all' || card.getAttribute('data-zona') === zona) {
+          card.style.display = 'block';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    }
+  </script>
+</body>
+</html>
