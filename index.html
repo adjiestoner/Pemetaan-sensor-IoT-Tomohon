@@ -44,6 +44,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      flex-wrap: wrap;
       box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
     }
 
@@ -51,6 +52,28 @@
       font-weight: 700;
       font-size: 1.05rem;
       letter-spacing: 0.5px;
+    }
+
+    /* Tombol Garis 3 (Hamburger) */
+    .menu-toggle {
+      display: none;
+      flex-direction: column;
+      justify-content: space-between;
+      width: 28px;
+      height: 20px;
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      padding: 0;
+    }
+
+    .menu-toggle span {
+      display: block;
+      width: 100%;
+      height: 3px;
+      background-color: white;
+      border-radius: 3px;
+      transition: all 0.25s ease;
     }
 
     nav ul {
@@ -344,28 +367,43 @@
       font-size: 0.88rem;
     }
 
-    /* Responsif Handphone */
-    @media (max-width: 640px) {
-      nav {
-        flex-direction: column;
-        gap: 0.6rem;
-        padding: 0.8rem 4%;
-      }
-      nav ul {
+    /* Responsif Handphone: Tombol Garis 3 */
+    @media (max-width: 768px) {
+      .menu-toggle {
         display: flex;
-        flex-wrap: wrap;
-        justify-content: center;
-        gap: 0.5rem 0.9rem;
       }
-      nav a {
-        font-size: 0.82rem;
-        background: rgba(255, 255, 255, 0.12);
-        padding: 0.25rem 0.55rem;
-        border-radius: 5px;
+
+      nav ul {
+        display: none;
+        width: 100%;
+        flex-direction: column;
+        gap: 0.5rem;
+        margin-top: 0.9rem;
+        padding-top: 0.75rem;
+        border-top: 1px solid rgba(255, 255, 255, 0.2);
       }
+
+      nav ul.active {
+        display: flex;
+      }
+
+      nav ul li a {
+        display: block;
+        padding: 0.5rem 0.75rem;
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: 6px;
+        font-size: 0.92rem;
+      }
+
+      nav ul li a:hover {
+        background: rgba(255, 255, 255, 0.2);
+        text-decoration: none;
+      }
+
       section {
-        scroll-margin-top: 115px;
+        scroll-margin-top: 75px;
       }
+
       header h1 {
         font-size: 1.5rem;
       }
@@ -377,11 +415,19 @@
   <!-- Navigasi -->
   <nav>
     <div class="brand">IoT Agroteknologi • Kelompok 10</div>
-    <ul>
-      <li><a href="#topografi">Topografi</a></li>
-      <li><a href="#peta">Peta Sensor</a></li>
-      <li><a href="#titik-sensor">12 Titik Sensor</a></li>
-      <li><a href="#parameter">Parameter & Strategi</a></li>
+    
+    <!-- Tombol Garis 3 -->
+    <button class="menu-toggle" aria-label="Buka Menu" onclick="toggleMenu()">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+
+    <ul id="navMenu">
+      <li><a href="#topografi" onclick="closeMenu()">1. Topografi</a></li>
+      <li><a href="#peta" onclick="closeMenu()">2. Peta Sensor</a></li>
+      <li><a href="#titik-sensor" onclick="closeMenu()">3. 12 Titik Sensor</a></li>
+      <li><a href="#parameter" onclick="closeMenu()">4. Parameter & Strategi</a></li>
     </ul>
   </nav>
 
@@ -563,6 +609,16 @@
   </footer>
 
   <script>
+    function toggleMenu() {
+      const navMenu = document.getElementById('navMenu');
+      navMenu.classList.toggle('active');
+    }
+
+    function closeMenu() {
+      const navMenu = document.getElementById('navMenu');
+      navMenu.classList.remove('active');
+    }
+
     function filterSensor(zona, btn) {
       // Ubah status aktif tombol
       document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
