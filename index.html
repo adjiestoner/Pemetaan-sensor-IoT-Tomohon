@@ -135,7 +135,7 @@
 
     section {
       margin-bottom: 3rem;
-      scroll-margin-top: 85px; /* Memberi jarak aman di bawah navbar saat shortcut diklik */
+      scroll-margin-top: 85px;
     }
 
     h2.section-title {
@@ -344,9 +344,27 @@
       font-size: 0.88rem;
     }
 
+    /* Responsif Handphone */
     @media (max-width: 640px) {
+      nav {
+        flex-direction: column;
+        gap: 0.6rem;
+        padding: 0.8rem 4%;
+      }
       nav ul {
-        display: none;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 0.5rem 0.9rem;
+      }
+      nav a {
+        font-size: 0.82rem;
+        background: rgba(255, 255, 255, 0.12);
+        padding: 0.25rem 0.55rem;
+        border-radius: 5px;
+      }
+      section {
+        scroll-margin-top: 115px;
       }
       header h1 {
         font-size: 1.5rem;
